@@ -15,10 +15,13 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('colors.index')" :active="request()->routeIs('colors')">
+                        {{ __('colors') }}
+                    </x-nav-link>
                 </div>
             </div>
-
-            <!-- Settings Dropdown -->
+            @auth
+                <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
@@ -61,9 +64,22 @@
                     </svg>
                 </button>
             </div>
+
+            @else
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('login')">
+                        login
+                    </x-nav-link>
+                    <x-nav-link :href="route('register')">
+                        register
+                    </x-nav-link>
+                </div>
+            @endauth
+
         </div>
     </div>
 
+    @auth
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
@@ -97,4 +113,5 @@
             </div>
         </div>
     </div>
+    @endauth
 </nav>
