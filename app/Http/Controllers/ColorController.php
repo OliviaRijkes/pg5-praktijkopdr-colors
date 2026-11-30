@@ -13,7 +13,8 @@ class ColorController extends Controller
     public function index()
     {
         //
-        return view('colors.index');
+        $colors = Color::all();
+        return view('colors.index', compact('colors'));
     }
 
     /**
