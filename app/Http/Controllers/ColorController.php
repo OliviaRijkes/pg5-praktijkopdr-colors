@@ -7,59 +7,48 @@ use Illuminate\Http\Request;
 
 class ColorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
         $colors = Color::all();
         return view('colors.index', compact('colors'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    //create
     public function create()
     {
-        //
+        return view('colors.create');
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'rgb-code' => 'required',
+            'description' => 'required',
+        ]);
+        $color = new Color();
+
+        $color->save();
+
+        return redirect()->route('colors.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    //show
     public function show(Color $color)
     {
-        //
+        return view('colors.show', compact('color'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    //edit
     public function edit(Color $color)
     {
         //
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Color $color)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    //remove
     public function destroy(Color $color)
     {
         //
